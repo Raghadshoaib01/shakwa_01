@@ -1,0 +1,46 @@
+services:
+  app:
+    build: .
+    container_name: shakwacopy01_app
+    ports:
+      - "3001:3000"       # بورت خارجي مختلف لتجنب التعارض
+    environment:
+      DB_HOST: shakwacopy01_mysql
+      DB_PORT: 3307       # بورت MySQL مختلف
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: shakwa_db
+      REDIS_HOST: shakwacopy01_redis
+      REDIS_PORT: 6380    # بورت Redis مختلف
+    depends_on:
+      - shakwacopy01_mysql
+      - shakwacopy01_redis
+    volumes:
+      - ./:/app
+        - /app/node_modules
+
+    command: npm run start:dev
+
+  shakwacopy01_mysql:
+    image: mysql:8
+    container_name: shakwacopy01_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: shakwa_db
+    ports:
+      - "3307:3306"      # بورت خارجي مختلف لتجنب التعارض
+    volumes:
+      - shakwacopy01_mysql_data:/var/lib/mysql
+
+  shakwacopy01_redis:
+    image: redis:7
+    container_name: shakwacopy01_redis
+    ports:
+      - "6380:6379"      # بورت خارجي مختلف لتجنب التعارض
+    volumes:
+      - shakwacopy01_redis_data:/data
+
+volumes:
+  shakwacopy01_mysql_data:
+  shakwacopy01_redis_data:
