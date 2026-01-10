@@ -57,5 +57,4 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 uploads/
 
 # Firebase
-/firebase/serviceAccountKey.json
-/firebase/serviceAccountKey2.json
+/firebase/shakwa-app-e9276-firebase-adminsdk-fbsvc-47020da513.json
